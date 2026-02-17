@@ -53,6 +53,54 @@ npm start
 ```
 The application will be available at `http://localhost:4200`.
 
+## API Documentation
+
+All API requests should be made to `http://localhost:3000/api`.
+
+### Authentication Endpoints
+
+#### - `POST /register`
+Creates a new user account.
+- **Body**: `{ "username": "string", "email": "string", "password": "min 6 chars" }`
+- **Response**: `{ "accessToken": "...", "refreshToken": "...", "user": { "id": 1, "username": "...", "email": "..." } }`
+
+#### - `POST /login`
+Authenticates a user and returns tokens.
+- **Body**: `{ "email": "string", "password": "..." }`
+- **Response**: Same as `/register`.
+
+#### - `POST /refresh`
+Generates a new set of tokens using a valid refresh token.
+- **Body**: `{ "refreshToken": "..." }`
+- **Response**: `{ "accessToken": "...", "refreshToken": "..." }`
+
+### Todo Endpoints
+*Requires Header: `Authorization: Bearer <accessToken>`*
+
+#### - `GET /todos`
+Fetches a paginated list of todos for the authenticated user.
+- **Query Params**:
+  - `page`: Page number (default: 1)
+  - `limit`: Items per page (default: 10)
+  - `status`: Filter by `pending` or `completed` (optional)
+  - `sortBy`: Sort by `created_at` or `title` (default: `created_at`)
+  - `order`: Sort order `ASC` or `DESC` (default: `DESC`)
+- **Response**: `{ "todos": [...], "pagination": { "total": 12, "page": 1, "limit": 10, "totalPages": 2 } }`
+
+#### - `POST /todos`
+Creates a new todo item.
+- **Body**: `{ "title": "string", "description": "string" }`
+- **Response**: Returns the created todo object.
+
+#### - `PUT /todos/:id`
+Updates an existing todo item.
+- **Body**: `{ "title": "string", "description": "string", "completed": boolean }`
+- **Response**: Returns the updated todo object.
+
+#### - `DELETE /todos/:id`
+Deletes a todo item.
+- **Response**: 204 No Content.
+
 ## Testing
 
 ### Default Credentials
